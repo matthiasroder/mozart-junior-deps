@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mozart Junior — Dependency Map</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    margin: 0 0 32px 0;
+  }
+  .diagram { position: relative; }
+  svg { display: block; }
+  .node {
+    fill: #fff;
+    stroke: #1a1a1a;
+    stroke-width: 1.5;
+    rx: 8;
+    ry: 8;
+  }
+  .node.terminal { fill: #1a1a1a; }
+  .label {
+    font-size: 13px;
+    fill: #1a1a1a;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+  .label.terminal { fill: #fff; font-weight: 500; }
+  .edge {
+    fill: none;
+    stroke: #1a1a1a;
+    stroke-width: 1.25;
+  }
+  .arrowhead { fill: #1a1a1a; }
+  .legend {
+    margin-top: 32px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <h1>Mozart Junior — Dependency Map</h1>
+  <div class="diagram">
+    <svg width="880" height="360" viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path class="arrowhead" d="M 0 0 L 10 5 L 0 10 z"/>
+        </marker>
+      </defs>
+
+      <!-- roots (column 1) -->
+      <rect class="node" x="20"  y="40"  width="240" height="60"/>
+      <text class="label" x="140" y="70">composition system</text>
+
+      <rect class="node" x="20"  y="150" width="240" height="60"/>
+      <text class="label" x="140" y="180">artistic intention system</text>
+
+      <rect class="node" x="20"  y="260" width="240" height="60"/>
+      <text class="label" x="140" y="290">communication system</text>
+
+      <!-- middle (column 2) -->
+      <rect class="node" x="370" y="95" width="200" height="60"/>
+      <text class="label" x="470" y="125">Mozart Junior</text>
+
+      <!-- terminal (column 3) -->
+      <rect class="node terminal" x="660" y="205" width="200" height="60"/>
+      <text class="label terminal" x="760" y="235">launch</text>
+
+      <!-- edges -->
+      <!-- composition -> Mozart Junior -->
+      <path class="edge" d="M 260 70 C 320 70, 320 125, 370 125" marker-end="url(#arrow)"/>
+      <!-- intention -> Mozart Junior -->
+      <path class="edge" d="M 260 180 C 320 180, 320 125, 370 125" marker-end="url(#arrow)"/>
+      <!-- Mozart Junior -> launch -->
+      <path class="edge" d="M 570 125 C 620 125, 620 235, 660 235" marker-end="url(#arrow)"/>
+      <!-- communication -> launch -->
+      <path class="edge" d="M 260 290 C 460 290, 520 235, 660 235" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+  <div class="legend">
+    Three foundational systems (composition, artistic intention, communication) feed downstream.
+    Composition and intention gate the build of Mozart Junior; Mozart Junior and the
+    communication system both gate the launch.
+  </div>
+</body>
+</html>
